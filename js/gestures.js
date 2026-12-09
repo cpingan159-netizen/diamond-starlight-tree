@@ -1,4 +1,4 @@
-// 星钻圣诞树 · 防误触精准手势识别引擎（手掌尺寸归一化 + 握拳/捏合彻底互斥 + 防抖稳定帧 + 单指左滑银河雨）
+// 星钻圣诞树 · 防误触精准手势识别引擎（手掌尺寸归一化 + 握拳/捏合互斥 + 防抖稳定帧）
 import { FilesetResolver, HandLandmarker } from '@mediapipe/tasks-vision';
 
 export function createGestureController({ video, camBox, gestureBtn, gestureTag, onToast, handlers }) {
@@ -9,10 +9,8 @@ export function createGestureController({ video, camBox, gestureBtn, gestureTag,
   let lastRawPose = 'NONE';
   let stableFrames = 0;
   let lastActionAt = 0;
-  let lastRainAt = 0;
   let wasPaused = false;
   let pinchArmed = true;     // 必须先松开再捏紧，才会切下一张，永不卡死也不狂刷
-  let fingerHistory = [];    // 记录单根食指最近 320ms 的屏幕镜像 X/Y 轨迹
 
   const dist2 = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
@@ -66,7 +64,6 @@ export function createGestureController({ video, camBox, gestureBtn, gestureTag,
           wasPaused = true;
           lastRawPose = 'NONE';
           stableFrames = 0;
-          fingerHistory = [];
           gestureTag.textContent = '✎ 写字中，手势已自动暂停';
         }
         requestAnimationFrame(detectLoop);
@@ -74,9 +71,8 @@ export function createGestureController({ video, camBox, gestureBtn, gestureTag,
       } else if (wasPaused) {
         wasPaused = false;
         lastActionAt = now + 450; // 翻回照片后留 1.2 秒舒缓缓冲，不误触
-        lastRainAt = now + 450;
         pinchArmed = false;
-        gestureTag.textContent = '✊聚树 · 🖐散开 · 👌换图 · ☝️左雨右花';
+        gestureTag.textContent = '✊聚拢圣诞树 · 👌切换照片 · 🖐旋转星海';
       }
 
       const res = handLandmarker.detectForVideo(video, now);
@@ -88,37 +84,6 @@ export function createGestureController({ video, camBox, gestureBtn, gestureTag,
         // 松开捏合手指后重新解锁下一次捏合切图
         if (pose !== 'PINCH' && pinchRatio > 0.44) {
           pinchArmed = true;
-        }
-
-        // 单根食指左右滑动追踪：往左滑 dx<-0.14 下钻石银河雨；往右滑 dx>+0.14 绽放盛大五彩烟花
-        if (pose === 'POINT') {
-          const screenX = 1.0 - lm[8].x;
-          const screenY = lm[8].y;
-          fingerHistory.push({ x: screenX, y: screenY, t: now });
-          fingerHistory = fingerHistory.filter((pt) => now - pt.t <= 360);
-
-          if (fingerHistory.length >= 4 && now - lastRainAt > 1800) {
-            const first = fingerHistory[0];
-            const dx = screenX - first.x;
-            const dy = Math.abs(screenY - first.y);
-            if (dx < -0.14 && dy < 0.16) {
-              lastRainAt = now;
-              lastActionAt = now;
-              fingerHistory = [];
-              gestureTag.textContent = '☝️← 左滑：天降钻石银河雨！';
-              handlers.onDiamondRain();
-            } else if (dx > 0.14 && dy < 0.16) {
-              lastRainAt = now;
-              lastActionAt = now;
-              fingerHistory = [];
-              gestureTag.textContent = '☝️→ 右滑：两侧盛大五彩烟花！';
-              handlers.onFirework();
-            } else {
-              gestureTag.textContent = '☝️ 单指：左滑银河雨 · 右滑五彩烟花';
-            }
-          }
-        } else {
-          fingerHistory = [];
         }
 
         // 稳定帧防抖计数（连续稳定 5 帧 ≈ 150ms 才确认手势）
@@ -148,20 +113,11 @@ export function createGestureController({ video, camBox, gestureBtn, gestureTag,
               gestureTag.textContent = '✊ 握拳：聚拢星钻圣诞树';
               handlers.onGatherTree();
             }
-          } else if (pose === 'OPEN' && !handlers.isPhotoOpen()) {
-            lastActionAt = now;
-            gestureTag.textContent = '🖐 张手：散开梦幻星云';
-            handlers.onScatterNebula();
-          } else if (pose === 'PEACE') {
-            lastActionAt = now;
-            gestureTag.textContent = '✌️ 比耶：绽放碎钻烟花！';
-            handlers.onFirework();
           }
         }
       } else {
         lastRawPose = 'NONE';
         stableFrames = 0;
-        fingerHistory = [];
         pinchArmed = true;
       }
     }
@@ -190,11 +146,10 @@ export function createGestureController({ video, camBox, gestureBtn, gestureTag,
       video.srcObject = stream;
       running = true;
       pinchArmed = true;
-      fingerHistory = [];
       camBox.hidden = false;
       gestureBtn.textContent = '✋ 手势控制：开';
       gestureBtn.classList.add('active');
-      gestureTag.textContent = '✊聚树 · 🖐散开 · 👌换图 · ☝️左雨右花';
+      gestureTag.textContent = '✊聚拢圣诞树 · 👌切换照片 · 🖐旋转星海';
       detectLoop();
     } catch {
       gestureBtn.textContent = '✋ 手势控制：关';

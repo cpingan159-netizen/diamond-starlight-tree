@@ -414,7 +414,6 @@ export function createStarlightScene(container, onPhotoClick) {
   return {
     setTheme, setShape, setPhotosVisible, setPhotoHiddenIndex, getPhotoScreenOffset, replayIntro, rebuildPhotos,
     triggerDiamondRain: () => effects.triggerDiamondRain(8.0),
-    spawnFirework: () => effects.spawnFirework(),
     launchWishStar: () => effects.launchWishStar(activeTheme),
     revealSurprise: () => {
       const y = TREE_BASE_Y + TREE_HEIGHT * 0.78;

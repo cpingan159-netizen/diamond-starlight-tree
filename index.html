@@ -109,8 +109,16 @@
       <div class="christmas-mark">✦</div>
       <h3>圣诞祝福</h3>
       <p class="wish-tip">愿这个冬夜，有星光照亮前路，有温柔陪伴身旁。</p>
-      <p class="blessing-message">愿你所盼皆有回响，所行皆有暖意。圣诞快乐。</p>
-      <div class="wish-actions"><button class="primary-btn" id="blessingCloseBtn">收下祝福</button></div>
+      <p class="blessing-message" id="blessingMessage">愿你所盼皆有回响，所行皆有暖意。圣诞快乐。</p>
+      <div class="wish-actions">
+        <button class="ghost-btn" id="blessingRandomBtn">换一句祝福 ↻</button>
+        <button class="primary-btn" id="blessingCloseBtn">收下祝福</button>
+      </div>
+      <div class="custom-blessing-editor">
+        <textarea id="customBlessingInput" rows="2" maxlength="120" placeholder="也可以写下专属于你的祝福…"></textarea>
+        <button class="ghost-btn" id="saveCustomBlessingBtn">保存为自定义祝福</button>
+        <p class="wish-tip" id="customBlessingTip">自定义祝福会保存在当前浏览器，并加入随机祝福池。</p>
+      </div>
     </div>
   </div>
   <div class="modal-mask" id="surpriseModal" hidden>

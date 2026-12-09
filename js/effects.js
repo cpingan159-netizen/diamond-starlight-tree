@@ -341,8 +341,6 @@ export function createStarEffects(root, scene, starTex) {
       if (Math.random() < 0.65) emitSparkBurst(wx, wy, wz, 3, 0.65, 0.15);
       if (w.t >= 1) {
         emitSparkBurst(0, TREE_BASE_Y + TREE_HEIGHT + 0.52, 0, 95, 1.65, 0.35);
-        spawnFirework();
-        setTimeout(() => spawnFirework(), 260);
         root.remove(w.mesh); w.mesh.material.dispose(); wishMeteors.splice(i, 1);
       }
     }

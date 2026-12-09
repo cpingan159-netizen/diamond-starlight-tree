@@ -91,7 +91,7 @@ export function getPhotoList() {
   return list;
 }
 
-// 生成 32000 颗极细碎钻的 4 种目标形态 + 开场螺旋生长时间权重 births
+// 生成星钻圣诞树与银河漩涡两种目标形态 + 开场螺旋生长时间权重 births
 export function buildTreeSandPositions(count) {
   const tree = new Float32Array(count * 3);
   const galaxy = new Float32Array(count * 3);

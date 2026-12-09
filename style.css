@@ -377,3 +377,10 @@ html, body {
   .dock { top: auto; bottom: 72px; right: 12px; left: 12px; width: auto; transform: none; max-height: 40vh; overflow-y: auto; }
   .dock.ui-hidden { transform: translateY(20px); }
 }
+
+
+/* 圣诞祝福与隐藏惊喜：与星海玻璃质感统一 */
+.christmas-card { text-align: center; }
+.christmas-mark { margin: 0 auto 8px; color: var(--accent); font-size: 30px; text-shadow: 0 0 18px var(--title-glow); }
+.blessing-message { margin: 16px 0 8px; color: rgba(245, 249, 255, 0.92); font-size: 14px; line-height: 1.9; letter-spacing: 0.5px; }
+.christmas-card .wish-actions { justify-content: center; }

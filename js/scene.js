@@ -15,7 +15,6 @@ import {
   createGossamerVeil, createDiamondPolaris, createFallingDiamonds,
 } from './veil.js';
 import { createStarEffects } from './effects.js';
-import { createSantaSystem } from './santa.js';
 
 const TREE_COUNT = 36000;
 const SEA_COUNT = 38000;
@@ -55,7 +54,6 @@ export function createStarlightScene(container, onPhotoClick) {
   const veil = createGossamerVeil(root);
   const polaris = createDiamondPolaris(root, starTex);
   const diamondSnow = createFallingDiamonds(scene);
-  const santa = createSantaSystem(scene, null);
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
   // 1. 脚下浩瀚螺旋银河涟漪星海（38000 颗细沙，慢慢旋转绽开）
@@ -238,7 +236,6 @@ export function createStarlightScene(container, onPhotoClick) {
     veil.setTheme(th);
     polaris.setTheme(th);
     diamondSnow.setTheme(th);
-    santa.setTheme(th);
     effects.setEffectTheme(key, th);
 
     const tc = new THREE.Color();
@@ -409,7 +406,6 @@ export function createStarlightScene(container, onPhotoClick) {
     });
 
     diamondSnow.update(dt, elapsed);
-    santa.update(dt, elapsed);
     effects.updateTransients(dt, elapsed);
     composer.render();
   }
@@ -418,9 +414,14 @@ export function createStarlightScene(container, onPhotoClick) {
   return {
     setTheme, setShape, setPhotosVisible, setPhotoHiddenIndex, getPhotoScreenOffset, replayIntro, rebuildPhotos,
     triggerDiamondRain: () => effects.triggerDiamondRain(8.0),
-    triggerSanta: () => santa.launchSanta(),
     spawnFirework: () => effects.spawnFirework(),
     launchWishStar: () => effects.launchWishStar(activeTheme),
+    revealSurprise: () => {
+      const y = TREE_BASE_Y + TREE_HEIGHT * 0.78;
+      effects.emitSparkBurst(0, y, 0, 72, 1.15, 0.6);
+      effects.emitSparkBurst(-1.2, y - 1.0, 0.8, 36, 0.8, 0.45);
+      effects.emitSparkBurst(1.1, y + 0.7, -0.6, 36, 0.8, 0.45);
+    },
     hitTestPhoto, ctrl,
     get photos() { return photos; },
   };

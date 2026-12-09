@@ -1,4 +1,4 @@
-// 星钻圣诞树 · 领航星碎钻火花、天降钻石银河雨、地起极光星潮升空、超大三层五彩碎钻烟花与许愿星
+// 星钻圣诞树 · 领航星碎钻火花与圣诞愿望星
 import * as THREE from 'three';
 import { TREE_BASE_Y, TREE_HEIGHT, TREE_BASE_R, THEMES } from './config.js';
 
@@ -39,28 +39,6 @@ const GEM_SPARK_FRAG = `
     gl_FragColor = vec4(col, shape * pow(vLife, 0.72));
   }
 `;
-
-// 四套主题通用的五颜六色高定三层碎钻烟花色盘（丰满绚丽、层次分明）
-const RAINBOW_FIREWORKS = [
-  {
-    outer: ['#ff5c9d', '#ffae52', '#ffe875', '#68f5d0', '#5ec8ff', '#c285ff'],
-    mid: ['#ff9ed4', '#ffd978', '#87e8ff', '#d4a6ff'],
-    core: ['#ffffff', '#fff2bd', '#ffd1eb'],
-  },
-  {
-    outer: ['#5ec8ff', '#c285ff', '#ff64a8', '#ffbb5c', '#73ffd6'],
-    mid: ['#ffe875', '#ff99cc', '#82d4ff', '#b5f5ec'],
-    core: ['#ffffff', '#ffe6a8', '#d9f4ff'],
-  },
-  {
-    outer: ['#ff70a6', '#ffd166', '#6cf5c2', '#6ea8ff', '#d58cff', '#ff9770'],
-    mid: ['#fff099', '#ffaad5', '#96e6ff', '#c8b6ff'],
-    core: ['#ffffff', '#fff7d1', '#ffd6f0'],
-  },
-];
-
-// 右滑「地起极光星潮升空」梦幻极光流光色盘
-const AURORA_COLORS = ['#6ef7d8', '#68c8ff', '#b99cff', '#ff9ed8', '#e8f9ff', '#ffffff'];
 
 function createSparkPool(parent, maxCount, dpr) {
   const pos = new Float32Array(maxCount * 3);
@@ -170,93 +148,8 @@ export function createStarEffects(root, scene, starTex) {
     if (emitNow) emitSparkBurst(x, y, z, 11, 1.05, 0.25);
   }
 
-  // 2. 单指左滑：天降「碎钻银河流星雨」（星沙长尾）
-  const METEOR_COUNT = 26;
-  const meteors = Array.from({ length: METEOR_COUNT }, () => ({ x: 0, y: 0, z: 0, vx: 0, vy: 0, active: false, wait: 0 }));
-  const rainPool = createSparkPool(scene, 3600, dpr);
-  let rainRemaining = 0;
 
-  function respawnMeteor(m, staggered = false) {
-    m.x = -8 + Math.random() * 34; m.y = 14 + Math.random() * 14; m.z = -14 + Math.random() * 22;
-    const sp = 0.72 + Math.random() * 0.55;
-    m.vx = -6.2 * sp; m.vy = -8.6 * sp;
-    m.wait = staggered ? Math.random() * 2.4 : Math.random() * 0.5;
-    m.active = true;
-  }
-  function triggerDiamondRain(duration = 8.0) {
-    rainRemaining = Math.max(rainRemaining, duration);
-    meteors.forEach((m) => { if (!m.active) respawnMeteor(m, true); });
-  }
-
-  // 3. 单指右滑：地起「极光星潮升空」（24 股璀璨极光碎钻螺旋扶摇直上夜空，与左滑天地对偶！）
-  const STREAM_COUNT = 24;
-  const streams = Array.from({ length: STREAM_COUNT }, () => ({
-    angle: 0, radius: 7, y: TREE_BASE_Y, vy: 5.5, omega: 0.9, colorIdx: 0, active: false, wait: 0,
-  }));
-  let auroraRemaining = 0;
-
-  function respawnStream(st, staggered = false) {
-    st.angle = Math.random() * Math.PI * 2;
-    st.radius = 4.6 + Math.random() * 10.5;
-    st.y = TREE_BASE_Y - 0.1;
-    st.vy = 4.6 + Math.random() * 3.8;
-    st.omega = (0.7 + Math.random() * 0.85) * (Math.random() < 0.5 ? 1 : -1);
-    st.colorIdx = Math.floor(Math.random() * AURORA_COLORS.length);
-    st.wait = staggered ? Math.random() * 2.0 : Math.random() * 0.45;
-    st.active = true;
-  }
-  function triggerAuroraRise(duration = 7.5) {
-    auroraRemaining = Math.max(auroraRemaining, duration);
-    streams.forEach((st) => { if (!st.active) respawnStream(st, true); });
-  }
-
-  // 4. 超大丰满层层叠叠「五颜六色三层高定碎钻牡丹烟花」（520 颗/朵，画面左右高空盛大绽放，4 主题通用）
-  const fwPool = createSparkPool(scene, 7200, dpr);
-  let fwSideToggle = -1;
-
-  function spawnFirework(customOrigin) {
-    let o = customOrigin;
-    if (!o) {
-      fwSideToggle = -fwSideToggle;
-      const sideX = fwSideToggle * (10.2 + Math.random() * 6.2);
-      o = new THREE.Vector3(sideX, 4.6 + Math.random() * 7.0, -4.5 + Math.random() * 5.5);
-    }
-    const pal = RAINBOW_FIREWORKS[Math.floor(Math.random() * RAINBOW_FIREWORKS.length)];
-
-    // 第一层：超大丰满五彩外牡丹花冠（240 颗，高初速大半径 + 漫长绚丽拖坠）
-    for (let i = 0; i < 240; i++) {
-      const u = Math.random() * Math.PI * 2, v = Math.acos(2 * Math.random() - 1);
-      const sp = 6.6 + Math.random() * 4.2;
-      const col = pal.outer[Math.floor((u / (Math.PI * 2)) * pal.outer.length) % pal.outer.length];
-      fwPool.spawnOne(
-        o.x, o.y, o.z,
-        Math.sin(v) * Math.cos(u) * sp, Math.cos(v) * sp + 1.4, Math.sin(v) * Math.sin(u) * sp,
-        col, 4.4 + Math.random() * 5.4, 2.05 + Math.random() * 1.05
-      );
-    }
-    // 第二层：饱满撞色中花冠（170 颗，层层叠叠立体层次）
-    for (let i = 0; i < 170; i++) {
-      const u = Math.random() * Math.PI * 2, v = Math.acos(2 * Math.random() - 1);
-      const sp = 3.8 + Math.random() * 2.8;
-      fwPool.spawnOne(
-        o.x, o.y, o.z,
-        Math.sin(v) * Math.cos(u) * sp, Math.cos(v) * sp + 0.9, Math.sin(v) * Math.sin(u) * sp,
-        pal.mid[i % pal.mid.length], 3.8 + Math.random() * 4.4, 1.65 + Math.random() * 0.85
-      );
-    }
-    // 第三层：密镶璀璨星钻花心 + 细碎流苏星花（110 颗）
-    for (let i = 0; i < 110; i++) {
-      const u = Math.random() * Math.PI * 2, v = Math.acos(2 * Math.random() - 1);
-      const sp = 1.4 + Math.random() * 2.2;
-      fwPool.spawnOne(
-        o.x, o.y, o.z,
-        Math.sin(v) * Math.cos(u) * sp, Math.cos(v) * sp + 0.5, Math.sin(v) * Math.sin(u) * sp,
-        pal.core[i % pal.core.length], 3.2 + Math.random() * 4.2, 1.35 + Math.random() * 0.8
-      );
-    }
-  }
-
-  // 5. 许愿流星
+  // 2. 许愿流星
   const wishMeteors = [];
   function launchWishStar(themeKey) {
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({
@@ -270,66 +163,6 @@ export function createStarEffects(root, scene, starTex) {
 
   function updateTransients(dt, elapsed) {
     leadPool.step(dt, elapsed, 1.45, 0.975);
-    rainPool.step(dt, elapsed, 0.55, 0.968);
-    fwPool.step(dt, elapsed, 2.45, 0.962);
-
-    // 推动天降碎钻银河流星雨
-    if (rainRemaining > 0) rainRemaining = Math.max(0, rainRemaining - dt);
-    const rainColors = THEMES[activeThemeKey].treeColors;
-    for (let i = 0; i < METEOR_COUNT; i++) {
-      const m = meteors[i];
-      if (!m.active) continue;
-      if (m.wait > 0) { m.wait -= dt; continue; }
-      const px = m.x, py = m.y, pz = m.z;
-      m.x += m.vx * dt; m.y += m.vy * dt;
-      rainPool.spawnOne(m.x, m.y, m.z, m.vx * 0.08, m.vy * 0.08, 0, '#ffffff', 7.6, 0.16);
-      for (let s = 0; s < 4; s++) {
-        const f = s / 4;
-        rainPool.spawnOne(
-          px + (m.x - px) * f + (Math.random() - 0.5) * 0.14,
-          py + (m.y - py) * f + (Math.random() - 0.5) * 0.14,
-          pz + (Math.random() - 0.5) * 0.14,
-          (Math.random() - 0.5) * 0.9, 0.25 + Math.random() * 0.5, (Math.random() - 0.5) * 0.9,
-          rainColors[Math.floor(Math.random() * rainColors.length)], 1.7 + Math.random() * 3.1, 0.7 + Math.random() * 0.85
-        );
-      }
-      if (m.y <= TREE_BASE_Y) {
-        if (Math.hypot(m.x, m.z) < 23) {
-          for (let k = 0; k < 8; k++) {
-            const ang = Math.random() * Math.PI * 2, spd = 0.6 + Math.random() * 1.4;
-            rainPool.spawnOne(m.x, TREE_BASE_Y + 0.08, m.z, Math.cos(ang) * spd, 1.0 + Math.random() * 1.5, Math.sin(ang) * spd, rainColors[k % rainColors.length], 2.0 + Math.random() * 2.8, 0.55 + Math.random() * 0.5);
-          }
-        }
-        if (rainRemaining > 0) respawnMeteor(m, false);
-        else m.active = false;
-      }
-    }
-
-    // 推动地起极光星潮升空（由银河底螺旋飞舞扶摇直上夜空）
-    if (auroraRemaining > 0) auroraRemaining = Math.max(0, auroraRemaining - dt);
-    for (let i = 0; i < STREAM_COUNT; i++) {
-      const st = streams[i];
-      if (!st.active) continue;
-      if (st.wait > 0) { st.wait -= dt; continue; }
-      st.angle += st.omega * dt;
-      st.y += st.vy * dt;
-      st.radius += dt * 0.35;
-      const sx = Math.cos(st.angle) * st.radius;
-      const sz = Math.sin(st.angle) * st.radius;
-      const col = AURORA_COLORS[(st.colorIdx + Math.floor(elapsed * 2)) % AURORA_COLORS.length];
-      rainPool.spawnOne(sx, st.y, sz, 0, 1.1, 0, '#ffffff', 6.8, 0.22);
-      for (let s = 0; s < 4; s++) {
-        rainPool.spawnOne(
-          sx + (Math.random() - 0.5) * 0.38, st.y + (Math.random() - 0.5) * 0.3, sz + (Math.random() - 0.5) * 0.38,
-          (Math.random() - 0.5) * 1.1, 1.2 + Math.random() * 1.4, (Math.random() - 0.5) * 1.1,
-          col, 2.2 + Math.random() * 3.8, 0.9 + Math.random() * 0.95
-        );
-      }
-      if (st.y > 16.5) {
-        if (auroraRemaining > 0) respawnStream(st, false);
-        else st.active = false;
-      }
-    }
 
     // 推动许愿流星
     for (let i = wishMeteors.length - 1; i >= 0; i--) {
@@ -352,8 +185,7 @@ export function createStarEffects(root, scene, starTex) {
   }
 
   return {
-    resetTrail, updateLeadStar, emitSparkBurst,
-    triggerDiamondRain, triggerAuroraRise, spawnFirework, launchWishStar,
+    resetTrail, updateLeadStar, emitSparkBurst, launchWishStar,
     updateTransients, setEffectTheme,
   };
 }

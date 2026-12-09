@@ -182,6 +182,25 @@ export function buildGalaxySea(count) {
 const NOTE_KEY = 'xinzuan_photo_notes_v1';
 const WISH_KEY = 'xinzuan_wishes_v1';
 
+const CUSTOM_BLESSING_KEY = 'xinzuan_custom_blessings_v1';
+
+export function loadCustomBlessings() {
+  try {
+    const list = JSON.parse(localStorage.getItem(CUSTOM_BLESSING_KEY) || '[]');
+    return Array.isArray(list) ? list.filter((item) => typeof item === 'string' && item.trim()) : [];
+  } catch { return []; }
+}
+export function saveCustomBlessing(text) {
+  const value = String(text || '').trim().slice(0, 120);
+  if (!value) return loadCustomBlessings();
+  const list = loadCustomBlessings().filter((item) => item !== value);
+  list.unshift(value);
+  const saved = list.slice(0, 30);
+  localStorage.setItem(CUSTOM_BLESSING_KEY, JSON.stringify(saved));
+  return saved;
+}
+
+
 export function loadPhotoNotes() {
   try { return JSON.parse(localStorage.getItem(NOTE_KEY) || '{}'); } catch { return {}; }
 }

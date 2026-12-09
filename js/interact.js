@@ -1,6 +1,6 @@
 // 星钻圣诞树 · 交互控制、圣诞心意、照片 360° 旋飞出入与音乐律动
 import { createStarlightScene } from './scene.js';
-import { loadPhotoNotes, savePhotoNote, loadWishes, saveWish } from './config.js';
+import { loadPhotoNotes, savePhotoNote, loadWishes, saveWish, loadCustomBlessings, saveCustomBlessing } from './config.js';
 import { loadAllPhotos, saveUploadedFiles, clearUploadedPhotos } from './photoStore.js';
 
 const $ = (id) => document.getElementById(id);
@@ -271,7 +271,41 @@ function renderWishes() {
 $('wishBtn').addEventListener('click', () => { renderWishes(); wishModal.hidden = false; $('wishInput').focus(); });
 const blessingModal = $('blessingModal');
 const surpriseModal = $('surpriseModal');
-$('blessingBtn').addEventListener('click', () => { blessingModal.hidden = false; });
+const builtInBlessings = [
+  '愿你所盼皆有回响，所行皆有暖意。圣诞快乐。',
+  '愿冬日的每一束星光，都替你收藏温柔与欢喜。',
+  '愿平安喜乐常伴左右，所有美好都如约而至。',
+  '愿你眼里有光，心中有爱，身边有值得珍惜的人。',
+  '愿新一年的每一步，都走向热爱与期待。',
+  '愿所有等待都有答案，所有努力都开出花来。',
+  '愿这个圣诞，快乐不止今天，温暖不止此刻。',
+  '愿你被世界温柔以待，也永远有勇气奔赴远方。',
+  '愿星光为你指路，愿好运悄悄来到身边。',
+  '愿往后的日子，三餐有味，四季有景，心中有梦。'
+];
+function showRandomBlessing() {
+  const pool = [...builtInBlessings, ...loadCustomBlessings()];
+  const current = $('blessingMessage').textContent;
+  let choices = pool.filter((item) => item !== current);
+  if (!choices.length) choices = pool;
+  $('blessingMessage').textContent = choices[Math.floor(Math.random() * choices.length)];
+}
+$('blessingBtn').addEventListener('click', () => {
+  showRandomBlessing();
+  $('customBlessingInput').value = '';
+  $('customBlessingTip').textContent = '自定义祝福会保存在当前浏览器，并加入随机祝福池。';
+  blessingModal.hidden = false;
+});
+$('blessingRandomBtn').addEventListener('click', showRandomBlessing);
+$('saveCustomBlessingBtn').addEventListener('click', () => {
+  const value = $('customBlessingInput').value.trim();
+  if (!value) { showToast('先写下一句想送出的祝福'); return; }
+  saveCustomBlessing(value);
+  $('blessingMessage').textContent = value;
+  $('customBlessingInput').value = '';
+  $('customBlessingTip').textContent = '已保存！这句话也会出现在随机祝福中。';
+  showToast('自定义祝福已保存 ✦');
+});
 $('blessingCloseBtn').addEventListener('click', () => { blessingModal.hidden = true; });
 blessingModal.addEventListener('click', (e) => { if (e.target === blessingModal) blessingModal.hidden = true; });
 $('surpriseBtn').addEventListener('click', () => {

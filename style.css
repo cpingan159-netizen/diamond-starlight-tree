@@ -69,10 +69,10 @@ html, body {
   filter: drop-shadow(0 0 5px rgba(255, 239, 199, .32)) drop-shadow(0 0 13px rgba(220, 184, 119, .2));
 }
 .arc-title-text {
-  font-family: "Bodoni 72", "Didot", "Times New Roman", serif;
+  font-family: "Zapfino", "Snell Roundhand", "Apple Chancery", cursive;
   font-size: 33px;
   font-weight: 500;
-  letter-spacing: 0.045em;
+  letter-spacing: 0.02em;
   stroke: rgba(255, 244, 218, .22);
   stroke-width: .38px;
   paint-order: stroke fill;

@@ -94,9 +94,7 @@ export function getPhotoList() {
 // 生成 32000 颗极细碎钻的 4 种目标形态 + 开场螺旋生长时间权重 births
 export function buildTreeSandPositions(count) {
   const tree = new Float32Array(count * 3);
-  const ring = new Float32Array(count * 3);
   const galaxy = new Float32Array(count * 3);
-  const nebula = new Float32Array(count * 3);
   const births = new Float32Array(count);
   const heights = new Float32Array(count);
   const isAccent = new Float32Array(count);
@@ -134,27 +132,7 @@ export function buildTreeSandPositions(count) {
     heights[i] = h;
     births[i] = Math.max(0.0, Math.min(0.99, h + (Math.random() - 0.5) * 0.042));
 
-    // 2. 璀璨星环：双层倾斜土星钻环 + 星核
-    if (i < count * 0.16) {
-      const u = Math.random() * Math.PI * 2;
-      const v = Math.acos(2 * Math.random() - 1);
-      const rc = 0.9 + 1.8 * Math.cbrt(Math.random());
-      ring[i3] = rc * Math.sin(v) * Math.cos(u);
-      ring[i3 + 1] = rc * Math.cos(v) + 1.8;
-      ring[i3 + 2] = rc * Math.sin(v) * Math.sin(u);
-    } else {
-      const a = Math.random() * Math.PI * 2;
-      const band = Math.random() < 0.52 ? (4.8 + Math.random() * 2.2) : (7.6 + Math.random() * 2.8);
-      const thick = (Math.random() - 0.5) * 0.45;
-      const tilt = 0.42;
-      const rx = Math.cos(a) * band;
-      const rz = Math.sin(a) * band;
-      ring[i3] = rx;
-      ring[i3 + 1] = thick * Math.cos(tilt) - rz * Math.sin(tilt) + 1.8;
-      ring[i3 + 2] = thick * Math.sin(tilt) + rz * Math.cos(tilt);
-    }
-
-    // 3. 银河漩涡：四悬臂星系
+    // 银河漩涡：四悬臂星系
     const arm = i % 4;
     const radG = 0.6 + Math.pow(Math.random(), 0.72) * 11.2;
     const spin = radG * 0.58 + (arm * Math.PI) / 2;
@@ -163,16 +141,9 @@ export function buildTreeSandPositions(count) {
     galaxy[i3 + 1] = (Math.random() - 0.5) * (1.7 * Math.exp(-radG * 0.22) + 0.28) + 1.5;
     galaxy[i3 + 2] = Math.sin(spin) * radG + (Math.random() - 0.5) * sc;
 
-    // 4. 散落星云：悬浮璀璨穹顶
-    const uN = Math.random() * Math.PI * 2;
-    const vN = Math.acos(2 * Math.random() - 1);
-    const rN = 3.5 + Math.pow(Math.random(), 0.68) * 9.5;
-    nebula[i3] = rN * Math.sin(vN) * Math.cos(uN);
-    nebula[i3 + 1] = rN * Math.cos(vN) * 0.78 + 1.8;
-    nebula[i3 + 2] = rN * Math.sin(vN) * Math.sin(uN);
   }
 
-  return { tree, ring, galaxy, nebula, births, heights, isAccent };
+  return { tree, galaxy, births, heights, isAccent };
 }
 
 // 生成脚下浩瀚螺旋银河涟漪星海（26000 颗细沙，波峰晶亮、波谷深邃）

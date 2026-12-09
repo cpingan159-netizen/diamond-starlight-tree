@@ -48,10 +48,15 @@ html, body {
   filter: drop-shadow(0 0 14px var(--title-glow));
 }
 .arc-title-text {
-  font-family: "Zapfino", "Snell Roundhand", "Apple Chancery", cursive;
-  font-size: 33px;
-  font-weight: 400;
-  letter-spacing: 0.02em;
+  /* iPhone 优先使用 Snell Roundhand，呈现优雅、修长的圣诞手写体 */
+  font-family: "Snell Roundhand", "Apple Chancery", "Bodoni 72", "URW Chancery L", cursive;
+  font-size: 37px;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.012em;
+  stroke: rgba(226, 244, 255, 0.22);
+  stroke-width: 0.42px;
+  paint-order: stroke fill;
 }
 .sub-title {
   position: fixed;

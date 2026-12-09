@@ -376,3 +376,32 @@ html, body {
 .christmas-mark { margin: 0 auto 8px; color: var(--accent); font-size: 30px; text-shadow: 0 0 18px var(--title-glow); }
 .blessing-message { margin: 16px 0 8px; color: rgba(245, 249, 255, 0.92); font-size: 14px; line-height: 1.9; letter-spacing: 0.5px; }
 .christmas-card .wish-actions { justify-content: center; }
+
+.custom-blessing-editor {
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.custom-blessing-editor textarea {
+  width: 100%;
+  min-height: 58px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text-main);
+  padding: 9px 10px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.custom-blessing-editor textarea:focus { border-color: var(--accent); }
+.custom-blessing-editor .ghost-btn { align-self: flex-end; }
+.custom-blessing-editor .wish-tip { margin: 0; text-align: left; font-size: 10px; }
+

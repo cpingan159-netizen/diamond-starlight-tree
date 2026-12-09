@@ -1,4 +1,4 @@
-// 星钻圣诞树 · 交互控制、照片 360° 旋飞出入、钻石银河雨、音乐律动与精准手势对接
+// 星钻圣诞树 · 交互控制、圣诞心意、照片 360° 旋飞出入与音乐律动
 import { createStarlightScene } from './scene.js';
 import { createGestureController } from './gestures.js';
 import { loadPhotoNotes, savePhotoNote, loadWishes, saveWish } from './config.js';
@@ -98,21 +98,10 @@ function triggerReplay() {
   if (photoOpen) closePolaroid();
   selectShape('tree');
   app.replayIntro();
-  showToast('银河缓缓绽开，领航星盘旋点亮圣诞树 ✦');
+  showToast('银河缓缓展开，领航星盘旋点亮圣诞树 ✦');
 }
 $('replayBtn').addEventListener('click', triggerReplay);
 $('replayDockBtn').addEventListener('click', triggerReplay);
-
-function triggerRain() {
-  app.triggerDiamondRain();
-  showToast('天降钻石银河雨 ☄');
-}
-$('rainBtn').addEventListener('click', triggerRain);
-$('quickRainBtn').addEventListener('click', triggerRain);
-$('santaBtn').addEventListener('click', () => {
-  app.triggerSanta();
-  showToast('圣诞老人驾着星光雪橇飞来洒礼物啦 🎅');
-});
 
 let photosShown = true;
 $('togglePhotosBtn').addEventListener('click', () => {
@@ -286,7 +275,7 @@ window.addEventListener('keydown', (e) => {
   const k = e.key.toLowerCase();
   if (k === 'h') toggleUi();
   if (k === 'r') triggerReplay();
-  if (e.key === 'Escape') { closePolaroid(); $('wishModal').hidden = true; }
+  if (e.key === 'Escape') { closePolaroid(); $('wishModal').hidden = true; blessingModal.hidden = true; surpriseModal.hidden = true; }
   if (photoOpen && e.key === 'ArrowRight') openPolaroid(currentPhotoIdx + 1);
   if (photoOpen && e.key === 'ArrowLeft') openPolaroid(currentPhotoIdx - 1);
 });
@@ -300,6 +289,18 @@ function renderWishes() {
     : '<div class="wish-item" style="opacity:.55">还没有心愿，写下第一颗许愿星吧</div>';
 }
 $('wishBtn').addEventListener('click', () => { renderWishes(); wishModal.hidden = false; $('wishInput').focus(); });
+const blessingModal = $('blessingModal');
+const surpriseModal = $('surpriseModal');
+$('blessingBtn').addEventListener('click', () => { blessingModal.hidden = false; });
+$('blessingCloseBtn').addEventListener('click', () => { blessingModal.hidden = true; });
+blessingModal.addEventListener('click', (e) => { if (e.target === blessingModal) blessingModal.hidden = true; });
+$('surpriseBtn').addEventListener('click', () => {
+  app.revealSurprise();
+  surpriseModal.hidden = false;
+  showToast('隐藏星光已为你点亮 ✧');
+});
+$('surpriseCloseBtn').addEventListener('click', () => { surpriseModal.hidden = true; });
+surpriseModal.addEventListener('click', (e) => { if (e.target === surpriseModal) surpriseModal.hidden = true; });
 $('wishCancelBtn').addEventListener('click', () => { wishModal.hidden = true; });
 wishModal.addEventListener('click', (e) => { if (e.target === wishModal) wishModal.hidden = true; });
 $('wishSendBtn').addEventListener('click', () => {
@@ -506,13 +507,5 @@ createGestureController({
     onPinchPhoto: nextSequentialPhoto,
     onClosePhoto: closePolaroid,
     onGatherTree: () => selectShape('tree', '星钻圣诞树'),
-    onScatterNebula: () => selectShape('nebula', '散落星云'),
-    onFirework: () => {
-      app.spawnFirework();
-      setTimeout(() => app.spawnFirework(), 260);
-      setTimeout(() => app.spawnFirework(), 540);
-      showToast('左右高空盛大五彩烟花绽放 ✺');
-    },
-    onDiamondRain: triggerRain,
   },
 });

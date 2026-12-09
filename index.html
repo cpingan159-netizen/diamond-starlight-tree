@@ -41,7 +41,6 @@
 
   <!-- 底部极简悬浮微光圆钮 -->
   <nav class="bottom-bar" id="bottomBar" aria-label="快捷控制">
-    <button class="orb-btn" id="replayBtn" title="重播星星螺旋点亮动画 (R)">✦</button>
     <button class="orb-btn active" data-shape-quick="tree" title="星钻圣诞树">▲</button>
     <button class="orb-btn" id="quickPhotoBtn" title="抽一张回忆照片">◈</button>
   </nav>
@@ -81,31 +80,15 @@
     <div class="dock-section">
       <div class="dock-label">星海与记忆</div>
       <div class="action-col">
-        <button class="action-btn" id="replayDockBtn">↺ 重播银河与领航星</button>
-        <button class="action-btn active" id="togglePhotosBtn">◈ 记忆星片：开</button>
         <button class="action-btn" id="randomPhotoBtn">❖ 抽一张回忆照片</button>
         <label class="action-btn file-btn">
           ＋ 添加回忆照片（可多选）
           <input type="file" id="photoFileInput" accept="image/*" multiple hidden />
         </label>
         <button class="action-btn" id="clearPhotosBtn" hidden>✕ 清空网页导入照片</button>
-        <button class="action-btn" id="musicBtn">♪ 八音盒律动：关</button>
-        <button class="action-btn" id="liveListenBtn">🎙 联动网易云/外放：关</button>
-        <button class="action-btn" id="tabAudioBtn">🖥 捕获网页音频（耳机）</button>
-        <label class="action-btn file-btn">
-          ♫ 换本地音乐
-          <input type="file" id="musicFileInput" accept="audio/*" hidden />
-        </label>
-        <button class="action-btn" id="gestureBtn">✋ 手势控制：关</button>
       </div>
     </div>
   </aside>
-
-  <!-- 摄像头手势预览窗 -->
-  <div class="cam-box" id="camBox" hidden>
-    <video id="webcam" autoplay playsinline muted></video>
-    <div class="cam-tag" id="gestureTag">手势准备中…</div>
-  </div>
 
   <!-- 放飞许愿星浮层 -->
   <div class="modal-mask" id="wishModal" hidden>

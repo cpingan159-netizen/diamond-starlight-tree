@@ -29,7 +29,7 @@ html, body {
 #canvas-container { position: fixed; inset: 0; z-index: 1; cursor: grab; }
 #canvas-container:active { cursor: grabbing; }
 
-/* 顶部居中 B款大师长尾飘逸体 · 轻弧环星 */
+/* 主页标题：高级衬线字 · 暖白金微光 · 缓慢流动星尘 */
 .top-header {
   position: fixed;
   top: 4px;
@@ -39,19 +39,52 @@ html, body {
   display: flex;
   justify-content: center;
   pointer-events: none;
+  isolation: isolate;
   transition: opacity .35s ease;
+}
+.top-header::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 8px;
+  left: 20%;
+  width: 60%;
+  height: 76px;
+  pointer-events: none;
+  opacity: .58;
+  background-image:
+    radial-gradient(circle, rgba(255, 244, 211, .95) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(225, 190, 125, .78) 0 1px, transparent 2px),
+    radial-gradient(circle, rgba(255, 250, 232, .72) 0 .8px, transparent 1.8px);
+  background-size: 47px 39px, 71px 53px, 89px 61px;
+  background-position: 0 0, 23px 14px, 41px 7px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 12%, transparent 76%);
+  mask-image: radial-gradient(ellipse at center, #000 12%, transparent 76%);
+  animation: titleStardustFlow 18s linear infinite;
 }
 .arc-title-svg {
   width: min(86vw, 560px);
   height: auto;
   overflow: visible;
-  filter: drop-shadow(0 0 14px var(--title-glow));
+  filter: drop-shadow(0 0 5px rgba(255, 239, 199, .32)) drop-shadow(0 0 13px rgba(220, 184, 119, .2));
 }
 .arc-title-text {
-  font-family: "Zapfino", "Snell Roundhand", "Apple Chancery", cursive;
+  font-family: "Bodoni 72", "Didot", "Times New Roman", serif;
   font-size: 33px;
-  font-weight: 400;
-  letter-spacing: 0.02em;
+  font-weight: 500;
+  letter-spacing: 0.045em;
+  stroke: rgba(255, 244, 218, .22);
+  stroke-width: .38px;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 0 3px rgba(255, 239, 205, .48));
+}
+@keyframes titleStardustFlow {
+  0% { background-position: 0 0, 23px 14px, 41px 7px; transform: translateX(-3px); }
+  50% { background-position: 24px 10px, -8px 27px, 61px -5px; transform: translateX(3px); }
+  100% { background-position: 47px 20px, -47px 53px, 89px -13px; transform: translateX(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .top-header::after { animation: none; }
 }
 .sub-title {
   position: fixed;

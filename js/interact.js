@@ -312,12 +312,6 @@ $('wishSendBtn').addEventListener('click', () => {
   app.launchWishStar();
   showToast('许愿星已放飞，正盘旋飞向树顶 ★');
 });
-$('fireworkBtn').addEventListener('click', () => {
-  app.spawnFirework();
-  setTimeout(() => app.spawnFirework(), 260);
-  setTimeout(() => app.spawnFirework(), 560);
-  showToast('两侧多色碎钻烟花绽放 ✺');
-});
 
 // 5. 音乐律动（三合一：八音盒 / 联动网易云外放实时收音 / 捕获网页内录音频 / 本地音频）
 let audioCtx = null, analyser = null, audioEl = null, liveStream = null, liveSource = null;

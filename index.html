@@ -33,7 +33,7 @@
         <textPath href="#merryArcPath" startOffset="50%">Merry Christmas</textPath>
       </text>
     </svg>
-    <p class="sub-title" id="statusHint">轻拖旋转星海 · 点亮微光记忆 · 单指左滑银河雨 · 右滑五彩烟花</p>
+    <p class="sub-title" id="statusHint">轻拖旋转星海 · 银河缓缓展开 · 领航星盘旋点亮圣诞树</p>
   </header>
 
   <!-- 右侧可收起极简拉手（默认收起侧边栏，把纯净星空还给画面） -->
@@ -43,9 +43,6 @@
   <nav class="bottom-bar" id="bottomBar" aria-label="快捷控制">
     <button class="orb-btn" id="replayBtn" title="重播星星螺旋点亮动画 (R)">✦</button>
     <button class="orb-btn active" data-shape-quick="tree" title="星钻圣诞树">▲</button>
-    <button class="orb-btn" data-shape-quick="ring" title="璀璨星环">◎</button>
-    <button class="orb-btn" data-shape-quick="nebula" title="散落星云">✧</button>
-    <button class="orb-btn" id="quickRainBtn" title="天降钻石银河雨">☄</button>
     <button class="orb-btn" id="quickPhotoBtn" title="抽一张回忆照片">◈</button>
   </nav>
 
@@ -69,20 +66,22 @@
       <div class="dock-label">粒子形态</div>
       <div class="pill-grid" id="shapeGroup">
         <button class="pill active" data-shape="tree">星钻圣诞树</button>
-        <button class="pill" data-shape="ring">璀璨星环</button>
         <button class="pill" data-shape="galaxy">银河漩涡</button>
-        <button class="pill" data-shape="nebula">散落星云</button>
       </div>
     </div>
 
     <div class="dock-section">
-      <div class="dock-label">仪式与彩蛋</div>
+      <div class="dock-label">圣诞心意</div>
       <div class="action-col">
-        <button class="action-btn" id="replayDockBtn">↺ 重播星星点亮</button>
-        <button class="action-btn" id="rainBtn">☄ 钻石银河雨（左滑）</button>
-        <button class="action-btn" id="santaBtn">🎅 圣诞老人洒礼物</button>
-        <button class="action-btn" id="wishBtn">★ 放飞许愿星</button>
-        <button class="action-btn" id="fireworkBtn">✺ 盛大五彩烟花（右滑）</button>
+        <button class="action-btn" id="blessingBtn">✦ 圣诞祝福</button>
+        <button class="action-btn" id="wishBtn">☆ 圣诞愿望</button>
+        <button class="action-btn" id="surpriseBtn">✧ 隐藏惊喜</button>
+      </div>
+    </div>
+    <div class="dock-section">
+      <div class="dock-label">星海与记忆</div>
+      <div class="action-col">
+        <button class="action-btn" id="replayDockBtn">↺ 重播银河与领航星</button>
         <button class="action-btn active" id="togglePhotosBtn">◈ 记忆星片：开</button>
         <button class="action-btn" id="randomPhotoBtn">❖ 抽一张回忆照片</button>
         <label class="action-btn file-btn">
@@ -122,6 +121,24 @@
     </div>
   </div>
 
+  <div class="modal-mask" id="blessingModal" hidden>
+    <div class="wish-card christmas-card">
+      <div class="christmas-mark">✦</div>
+      <h3>圣诞祝福</h3>
+      <p class="wish-tip">愿这个冬夜，有星光照亮前路，有温柔陪伴身旁。</p>
+      <p class="blessing-message">愿你所盼皆有回响，所行皆有暖意。圣诞快乐。</p>
+      <div class="wish-actions"><button class="primary-btn" id="blessingCloseBtn">收下祝福</button></div>
+    </div>
+  </div>
+  <div class="modal-mask" id="surpriseModal" hidden>
+    <div class="wish-card christmas-card">
+      <div class="christmas-mark">✧</div>
+      <h3>一份隐藏惊喜</h3>
+      <p class="wish-tip">悄悄为你点亮一颗星。</p>
+      <p class="blessing-message">愿你的每一个平凡日子，都藏着值得期待的小惊喜。</p>
+      <div class="wish-actions"><button class="primary-btn" id="surpriseCloseBtn">继续欣赏星海</button></div>
+    </div>
+  </div>
   <!-- 高定满钻雪花相框双面浮层（透明镂空实体钻框 + 无反光原色高清照片 + 360° 旋飞） -->
   <div class="modal-mask photo-mask" id="photoModal" hidden>
     <div class="polaroid-stage" id="polaroidStage">

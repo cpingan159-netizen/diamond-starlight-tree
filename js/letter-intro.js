@@ -14,6 +14,8 @@ if (root && envelope && card && prompt && skip && canvas && ctx) {
   let particles = [];
   let startAt = 0;
   let raf = 0;
+  const timers = [];
+  const later = (fn, delay) => timers.push(window.setTimeout(fn, delay));
 
   const resize = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -91,6 +93,7 @@ if (root && envelope && card && prompt && skip && canvas && ctx) {
 
   function finish() {
     cancelAnimationFrame(raf);
+    timers.splice(0).forEach(window.clearTimeout);
     root.classList.add('is-finished');
     window.setTimeout(() => root.remove(), 1400);
   }
@@ -101,7 +104,7 @@ if (root && envelope && card && prompt && skip && canvas && ctx) {
     if (progress < 1) raf = requestAnimationFrame(animate);
     else {
       // 粒子树完整停留片刻，再揭开下方的 3D 星钻圣诞树。
-      window.setTimeout(finish, 1050);
+      later(finish, 1050);
     }
   }
 
@@ -110,11 +113,11 @@ if (root && envelope && card && prompt && skip && canvas && ctx) {
     started = true;
     root.classList.add('is-opening');
     prompt.textContent = '一封冬日来信，正在为你展开…';
-    window.setTimeout(() => {
+    later(() => {
       root.classList.add('is-card');
       card.setAttribute('aria-hidden', 'false');
     }, 1150);
-    window.setTimeout(() => {
+    later(() => {
       root.classList.add('is-particles');
       seedParticles();
       startAt = performance.now();

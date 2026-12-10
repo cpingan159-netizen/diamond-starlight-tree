@@ -24,3 +24,16 @@
 ## 开源许可
 
 本项目采用 [MIT License](./LICENSE) 开源；依赖的 Three.js 与 MediaPipe 任务库遵循各自的开源许可。
+
+
+## 参考致谢
+
+本项目的“拆开信封 → 贺卡展开 → 粒子汇聚成圣诞树”连续叙事体验，在设计构思阶段参考了 **Dear You · 冬日来信** 项目的交互呈现方式。
+
+- 原项目作者：**SteinaGate**
+- 原项目地址：https://github.com/SteinaGate/dear-you
+- 原项目许可说明：https://github.com/SteinaGate/dear-you/blob/main/LICENSE
+
+本项目此处仅致谢其创意与交互体验参考；本次新增的圣诞来信页面结构、样式与粒子动画为独立原创实现，未复制 Dear You 的源代码或美术素材。本致谢不代表 Dear You 的全部代码、素材或第三方组件均采用 MIT 许可，也不代表双方存在关联或背书。
+
+本仓库自身的 MIT 许可及版权声明仍以根目录 LICENSE 文件为准。引用或使用 Dear You 项目中的任何代码、素材时，必须另行遵守其对应组件的许可和版权要求。

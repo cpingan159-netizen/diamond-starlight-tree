@@ -472,7 +472,7 @@ html, body {
 .letter-envelope {
   position:relative; z-index:3; display:block; width:min(70vw,310px); height:min(46vw,205px);
   min-height:150px; margin-top:35px; padding:0; border:0; background:transparent;
-  cursor:pointer; perspective:900px; -webkit-tap-highlight-color:transparent;
+  cursor:pointer; perspective:900px; -webkit-tap-highlight-color:transparent; touch-action:manipulation;
   filter:drop-shadow(0 20px 28px rgba(0,0,0,.25));
   transition:transform .8s cubic-bezier(.2,.8,.2,1), opacity .6s ease;
 }
@@ -532,7 +532,7 @@ html, body {
 .letter-skip {
   position:absolute; z-index:9; right:18px; bottom:max(22px,env(safe-area-inset-bottom));
   border:1px solid rgba(236,220,185,.25); border-radius:30px; padding:8px 14px;
-  color:rgba(244,234,211,.66); background:rgba(10,34,26,.25); font-size:10px; letter-spacing:.1em;
+  color:rgba(244,234,211,.66); background:rgba(10,34,26,.25); font-size:10px; letter-spacing:.1em; touch-action:manipulation;
 }
 .letter-intro.is-opening .envelope-flap { transform:rotateX(180deg); }
 .letter-intro.is-opening .envelope-seal { opacity:0; transform:translate(-50%,-50%) scale(.35); }

@@ -7,10 +7,10 @@ export const TREE_BASE_R = 5.35;
 export const THEMES = {
   silver: {
     name: '星海银钻',
-    sceneBg: '#040b1c',
-    bgTop: '#030816',
-    bgMid: '#091834',
-    bgBot: '#020610',
+    sceneBg: '#1E4235',
+    bgTop: '#1E4235',
+    bgMid: '#1E4235',
+    bgBot: '#1E4235',
     accent: '#b0e2ff',
     titleGlow: 'rgba(150, 214, 255, 0.56)',
     // 饱和度调柔约 20%，保留清透冰银亮泽

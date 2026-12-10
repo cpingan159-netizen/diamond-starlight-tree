@@ -10,6 +10,10 @@ const ctx = canvas?.getContext('2d');
 
 if (root && envelope && card && prompt && skip && canvas && ctx) {
   let started = false;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const timing = reducedMotion
+    ? { card: 180, particles: 520, tree: 900, hold: 250 }
+    : { card: 1150, particles: 3450, tree: 3000, hold: 1050 };
   let particles = [];
   let startAt = 0;
   let raf = 0;
@@ -98,12 +102,12 @@ if (root && envelope && card && prompt && skip && canvas && ctx) {
   }
 
   function animate(now) {
-    const progress = Math.min(1, (now - startAt) / 3000);
+    const progress = Math.min(1, (now - startAt) / timing.tree);
     drawTree(progress, now);
     if (progress < 1) raf = requestAnimationFrame(animate);
     else {
       // 粒子树完整停留片刻，再揭开下方的 3D 星钻圣诞树。
-      later(finish, 1050);
+      later(finish, timing.hold);
     }
   }
 
@@ -115,13 +119,13 @@ if (root && envelope && card && prompt && skip && canvas && ctx) {
     later(() => {
       root.classList.add('is-card');
       card.setAttribute('aria-hidden', 'false');
-    }, 1150);
+    }, timing.card);
     later(() => {
       root.classList.add('is-particles');
       seedParticles();
       startAt = performance.now();
       raf = requestAnimationFrame(animate);
-    }, 3450);
+    }, timing.particles);
   }
 
   envelope.addEventListener('click', begin);

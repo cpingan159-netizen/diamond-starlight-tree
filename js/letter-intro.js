@@ -10,7 +10,6 @@ const ctx = canvas?.getContext('2d');
 
 if (root && envelope && card && prompt && skip && canvas && ctx) {
   let started = false;
-  let frame = 0;
   let particles = [];
   let startAt = 0;
   let raf = 0;

@@ -551,3 +551,85 @@ html, body {
 @media (prefers-reduced-motion:reduce) {
   .letter-intro *, .letter-intro *::before, .letter-intro *::after { transition-duration:.01ms !important; animation-duration:.01ms !important; }
 }
+
+
+/* Cinematic letter sequence v2: continuous paper lift, card reveal and depth. */
+.letter-intro { background:#1E4235; }
+.letter-intro::before {
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(77,119,87,.34), transparent 58%),
+    radial-gradient(ellipse at 50% 100%, rgba(7,28,21,.34), transparent 62%),
+    linear-gradient(145deg, rgba(9,35,27,.16), rgba(9,35,27,.06));
+}
+.letter-intro-glow {
+  background:radial-gradient(circle,rgba(232,196,126,.16),rgba(232,196,126,0) 69%);
+  animation:letterBreath 5.5s ease-in-out infinite;
+}
+@keyframes letterBreath {
+  0%,100% { transform:translateY(5%) scale(.92); opacity:.72; }
+  50% { transform:translateY(1%) scale(1.08); opacity:1; }
+}
+.letter-envelope {
+  transform-style:preserve-3d;
+  transition:transform 1.45s cubic-bezier(.18,.72,.18,1),opacity .9s ease,filter 1s ease;
+}
+.envelope-back {
+  background:linear-gradient(145deg,#a83236 0%,#8c252c 62%,#6f2028 100%);
+  box-shadow:inset 0 1px rgba(255,239,204,.42),inset 0 -12px 24px rgba(62,12,19,.16);
+}
+.envelope-front {
+  background:linear-gradient(145deg,#c04440 0%,#a52e33 58%,#7e2229 100%);
+  filter:drop-shadow(0 8px 9px rgba(39,13,15,.18));
+}
+.envelope-flap {
+  background:linear-gradient(160deg,#d6534b 0%,#bd393b 58%,#8e252d 100%);
+  transform-origin:50% 0%;
+  box-shadow:inset 0 1px rgba(255,240,210,.35);
+  transition:transform 1.05s cubic-bezier(.2,.78,.16,1);
+}
+.letter-paper {
+  box-shadow:0 10px 24px rgba(0,0,0,.2),inset 0 0 0 1px rgba(173,139,83,.18);
+  will-change:transform;
+  transition:transform 1.65s cubic-bezier(.16,.78,.16,1),height 1.4s ease,opacity .65s ease;
+}
+.envelope-seal { box-shadow:0 0 0 4px rgba(255,222,172,.1),0 5px 13px rgba(0,0,0,.25); }
+.letter-intro.is-opening .letter-envelope {
+  transform:translateY(10px) rotateX(5deg) scale(1.035);
+}
+.letter-intro.is-opening .envelope-flap { transform:rotateX(180deg); }
+.letter-intro.is-lifting .letter-paper {
+  transform:translateY(-145%) scale(1.08);
+}
+.letter-intro.is-lifting .letter-envelope {
+  transform:translateY(55px) scale(.9);
+}
+.letter-intro.is-lifting .letter-intro-copy,
+.letter-intro.is-lifting .letter-prompt {
+  opacity:0; transform:translateY(-16px);
+}
+.letter-intro.is-card .letter-envelope {
+  opacity:0; transform:translateY(125px) scale(.58);
+  filter:blur(3px);
+}
+.letter-intro.is-card .letter-card {
+  opacity:1;
+  transform:translateY(0) scale(1);
+  transition:opacity 1s ease,transform 1.35s cubic-bezier(.18,.76,.18,1);
+  box-shadow:0 32px 85px rgba(0,0,0,.34),0 0 42px rgba(238,211,160,.12);
+}
+.letter-intro.is-particles .letter-card {
+  opacity:0; transform:translateY(-18px) scale(.9);
+  filter:blur(2px);
+  transition:opacity .95s ease,transform 1.15s cubic-bezier(.3,.7,.2,1),filter .9s ease;
+}
+.letter-intro.is-particles .letter-particle-canvas {
+  opacity:1; transition:opacity .8s ease;
+}
+.letter-particle-canvas { will-change:opacity; }
+.letter-skip { z-index:12; }
+@media (max-width:480px) {
+  .letter-intro.is-lifting .letter-paper { transform:translateY(-138%) scale(1.04); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .letter-intro-glow { animation:none; }
+}

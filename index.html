@@ -181,6 +181,39 @@
   </div>
 
   <div class="toast" id="toast"></div>
+  <!-- 原创圣诞来信开场：拆信 → 贺卡展开 → 粒子圣诞树 -->
+  <section class="letter-intro" id="letterIntro" aria-label="圣诞来信开场">
+    <div class="letter-intro-glow" aria-hidden="true"></div>
+    <div class="letter-intro-copy">
+      <span class="letter-eyebrow">A CHRISTMAS LETTER</span>
+      <h1>圣诞来信</h1>
+      <p>一封写给冬日的温柔祝福</p>
+    </div>
+    <button class="letter-envelope" id="letterEnvelope" type="button" aria-label="拆开信封">
+      <span class="envelope-back"></span>
+      <span class="letter-paper">
+        <span class="paper-star">✦</span>
+        <strong>Merry Christmas</strong>
+        <small>To you, with love</small>
+      </span>
+      <span class="envelope-front"></span>
+      <span class="envelope-flap"></span>
+      <span class="envelope-seal">✦</span>
+      <span class="envelope-holly" aria-hidden="true">❧</span>
+    </button>
+    <p class="letter-prompt" id="letterPrompt">轻触信封，开启一封冬日来信</p>
+    <article class="letter-card" id="letterCard" aria-hidden="true">
+      <span class="card-sprig">✦　❧　✦</span>
+      <span class="card-small">A LITTLE CHRISTMAS WISH</span>
+      <strong>Merry Christmas</strong>
+      <span class="card-rule"></span>
+      <p>愿星光为你停留，<br>愿温柔与美好如约而至。</p>
+      <span class="card-footer">WITH LOVE · THIS CHRISTMAS</span>
+    </article>
+    <canvas class="letter-particle-canvas" id="letterParticleCanvas" aria-hidden="true"></canvas>
+    <button class="letter-skip" id="letterSkip" type="button">跳过动画</button>
+  </section>
   <script type="module" src="./js/interact.js"></script>
+  <script type="module" src="./js/letter-intro.js"></script>
 </body>
 </html>

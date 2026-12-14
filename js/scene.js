@@ -413,6 +413,7 @@ export function createStarlightScene(container, onPhotoClick) {
 
   return {
     setTheme, setShape, setPhotosVisible, setPhotoHiddenIndex, getPhotoScreenOffset, replayIntro, rebuildPhotos,
+    getIntroState: () => ({ elapsed: introTime, complete: introTime >= LEAD_END + 0.85 }),
     launchWishStar: () => effects.launchWishStar(activeTheme),
     revealSurprise: () => {
       const y = TREE_BASE_Y + TREE_HEIGHT * 0.78;

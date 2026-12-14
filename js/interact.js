@@ -21,6 +21,14 @@ let photoAnimTimer = null;
 
 const app = createStarlightScene(container, (idx) => openPolaroid(idx));
 
+// 仅在独立测试页开启最小测试接口；正式页面不暴露全局对象。
+if (new URLSearchParams(window.location.search).get('interestCardTest') === '1') {
+  window.__STARLIGHT_TEST__ = {
+    replayIntro: () => app.replayIntro(),
+    getIntroState: () => app.getIntroState(),
+  };
+}
+
 // 启动时自动加载 photos/ 文件夹 + 浏览器本地导入的回忆照片（空相册也能优雅运行）
 async function syncPhotos(silent = true) {
   const list = await loadAllPhotos();

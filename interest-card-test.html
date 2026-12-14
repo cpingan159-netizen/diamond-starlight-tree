@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#030817">
+  <title>星钻圣诞树 · 点亮交互独立测试</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030817;color:#eef6ff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+    #scene{position:fixed;inset:0;width:100%;height:100%;border:0;background:#030817}
+    .test-head{position:fixed;z-index:5;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%);padding:7px 13px;border:1px solid rgba(164,199,255,.35);border-radius:999px;background:rgba(4,12,29,.72);font-size:11px;letter-spacing:1px;color:#d9eaff;white-space:nowrap;backdrop-filter:blur(12px)}
+    .test-foot{position:fixed;z-index:5;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom) + 84px);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+    #lightBtn{pointer-events:auto;min-width:220px;max-width:90vw;padding:15px 28px;border:1px solid rgba(220,239,255,.95);border-radius:999px;background:linear-gradient(135deg,rgba(27,52,88,.96),rgba(7,17,39,.96));box-shadow:0 0 18px rgba(107,178,255,.48),inset 0 0 18px rgba(190,225,255,.12);color:#f4f9ff;font-size:17px;font-weight:600;letter-spacing:2px;text-shadow:0 0 10px rgba(170,220,255,.8)}
+    #lightBtn:active{transform:scale(.98)}
+    #lightBtn:disabled{opacity:.72}
+    #hint{font-size:11px;color:rgba(220,235,255,.76);text-shadow:0 1px 8px #000}
+    .note{position:fixed;z-index:5;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 14px);text-align:center;font-size:10px;line-height:1.4;color:rgba(190,211,239,.56);pointer-events:none}
+  </style>
+</head>
+<body>
+  <iframe id="scene" src="./index.html?interestCardTest=1" title="原版星钻圣诞树场景"></iframe>
+  <div class="test-head">STARLIGHT CHRISTMAS · 独立交互测试</div>
+  <div class="test-foot">
+    <button id="lightBtn" type="button" disabled>正在载入星海…</button>
+    <div id="hint" aria-live="polite">原有场景载入后即可测试点亮</div>
+  </div>
+  <div class="note">测试页仅增加触发入口；树体、粒子、主题与原动画保持原样。</div>
+  <script>
+    const frame=document.getElementById('scene');
+    const button=document.getElementById('lightBtn');
+    const hint=document.getElementById('hint');
+    let pollId=null;
+    function testApi(){try{return frame.contentWindow.__STARLIGHT_TEST__||null}catch(_){return null}}
+    function setReady(){const api=testApi();if(!api)return false;button.disabled=false;button.textContent='✦ 点亮圣诞树';hint.textContent='点击后复用原作约 11 秒开场动画';return true}
+    frame.addEventListener('load',()=>{if(!setReady()){hint.textContent='场景接口尚未就绪，请刷新测试页';button.textContent='等待场景接口';}});
+    button.addEventListener('click',()=>{
+      const api=testApi();if(!api){hint.textContent='场景尚未就绪';return}
+      button.disabled=true;button.textContent='✧ 星光正在飞升…';hint.textContent='正在播放原作粒子点亮动画';
+      api.replayIntro();
+      if(pollId)clearInterval(pollId);
+      pollId=setInterval(()=>{
+        const state=api.getIntroState();
+        if(state&&state.complete){
+          clearInterval(pollId);pollId=null;
+          button.disabled=false;button.textContent='↻ 重新点亮圣诞树';hint.textContent='点亮完成 · 可再次体验';
+        }
+      },120);
+    });
+    setTimeout(()=>{if(button.disabled)setReady()},1800);
+  </script>
+</body>
+</html>
